@@ -1,0 +1,23 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Generated data files
+data/
+
+# Environment-specific files
+.env
+# Ignore all files in the models directory
+Reinforcement_model/models/*
+
+# But DO NOT ignore (un-ignore) the final model zip file
+!Reinforcement_model/models/ppo_neuro_final.zip
+
+# uv lock file (can be project-specific)
+uv.lock

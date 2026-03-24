@@ -1,0 +1,59 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  sid       String   @unique
+  data      String
+  expiresAt DateTime
+}
+
+model User {
+  id        Int       @id @default(autoincrement())
+  name      String
+  email     String    @unique
+  password  String
+  balance   Int       @default(10000)
+  createdAt DateTime  @default(now())
+  forms     Form[]
+  transaction Transaction[]
+}
+
+model Transaction {
+  id Int @id @default(autoincrement())
+  userId                 Int
+  user                   User    @relation(fields: [userId], references: [id])
+  type String
+  message String
+  createdAt DateTime @default(now())
+}
+
+model Form {
+  id                       Int     @id @default(autoincrement())
+  userId                   Int
+  user                     User    @relation(fields: [userId], references: [id])
+  isDivergent              Boolean
+  condition                String? // Renamed from 'type' for consistency with the frontend component
+  focus_on_task_ability    Int?
+  prefer_routines          Int?
+  social_level             Int?
+  easily_distracted        Int?
+  hyperfocus_on_interest   Int?
+  plan_difficulty          Int?
+  sensory_overload         Int?
+  forgetfulness            Int?
+  prefer_speaking          Int?
+  understand_social_cues   Int?
+}
